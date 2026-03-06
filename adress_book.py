@@ -22,22 +22,50 @@ class Field:
     def __str__(self):
         return str(self.value)
 
-# Define class Name to store Record name (without additional logic)
+# Define class Name to store Record name
 class Name(Field):
-    pass
+    def __init__(self, value):
+         # Assigning value via setter allows always check value
+         self.name = value
+
+    # Define getter
+    @property
+    def name(self):
+         return self.value
+
+    # Also define setter
+    @name.setter
+    def name(self, value):
+         # Strip unnecessary characters and explicitly convert to string
+         value = str(value).strip()
+         # Check if name is empty
+         if not value:
+              # Raise error if name is empty
+              raise ValueError("Name cannot be empty.")
+         self.value = value  
 
 # Define class Phone to store phone number. Phone inherits Field class
 # Add a validation for Phone creation
 class Phone(Field):
     # We get some phone value (probably string), that we should assign to Phone
     def __init__(self, value):
-          # Explicitly convert to string and strip unnecessary chars
-          value = str(value).strip()
-          # Check that it is valid phone (10 digits). If not, raise a ValueError
-          if not(len(value) == 10 and value.isdigit()):
-                raise ValueError(f'{self.value} is not a valid phone number (must be 10 digits)')
-          # Because Phone inherit Field, call Field constructor
-          super.__init__(value)
+          # Assigning value via setter allows always check value
+          self.phone = value
+
+    # Define getter
+    @property
+    def phone(self):
+      return self.value
+          
+    # Also define setter
+    @phone.setter
+    def phone(self, value):
+      # Explicitly convert to string and strip unnecessary chars
+      value = str(value).strip()
+      # Check that it is valid phone (10 digits). If not, raise a ValueError
+      if not(len(value) == 10 and value.isdigit()):
+            raise ValueError(f'{value} is not a valid phone number (must be 10 digits)')
+      self.value = value
           
 # Define Record class, to store record in adress book (name and associated phone numbers)
 class Record:
