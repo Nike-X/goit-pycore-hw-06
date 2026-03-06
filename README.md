@@ -11,7 +11,7 @@ Python homework project with an OOP address book implementation.
 ## Classes
 
 - `Field` - base class for storing a value.
-- `Name(Field)` - contact name field.
+- `Name(Field)` - contact name field with validation (name cannot be empty, otherwise `ValueError`).
 - `Phone(Field)` - phone field with validation (exactly 10 digits, otherwise `ValueError`).
 - `Record` - one contact with:
   - `name`
@@ -21,6 +21,12 @@ Python homework project with an OOP address book implementation.
   - `add_record`
   - `find`
   - `delete`
+
+## Validation Notes
+
+- `Name` and `Phone` normalize input via `str(...).strip()`.
+- `Name` raises `ValueError` for empty values.
+- `Phone` raises `ValueError` for values that are not exactly 10 digits.
 
 ## Quick Example
 
